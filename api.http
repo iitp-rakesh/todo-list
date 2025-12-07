@@ -1,0 +1,55 @@
+### Register a new user
+POST http://localhost:8080/register
+Content-Type: application/json
+
+{
+  "name": "Rakesh Kumar",
+  "email": "rakesh.kumar@gmail.com",
+  "password": "Rakesh123"
+}
+
+### Login with existing user
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+  "email": "rakesh.kumar@gmail.com",
+  "password": "Ra3"
+}
+
+### Get current user details
+GET http://localhost:8080/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJyYWtlc2gua3VtYXJAZ21haWwuY29tIiwiaWF0IjoxNzY1MTM4MzkxLCJleHAiOjE3NjUyMjQ3OTF9.upWTiFvkT_tE6Yfxz7BFN3g4U4KIrxJlMcuMemCwPJ8
+
+
+### Create a new task
+POST http://localhost:8080/tasks
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJyYWtlc2gua3VtYXJAZ21haWwuY29tIiwiaWF0IjoxNzY1MTM4NjgyLCJleHAiOjE3NjUyMjUwODJ9.2K1f_am7vbdDnOa7__7jxxpkHmL22ETt9raEWZHmnis
+Content-Type: application/json
+
+{
+    "title": "Complete Project Report 6",
+    "description": "Finalize and submit the project report by end of the week."
+}
+
+### Delete a task
+DELETE http://localhost:8080/tasks/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJyYWtlc2gua3VtYXJAZ21haWwuY29tIiwiaWF0IjoxNzY1MTM4NjgyLCJleHAiOjE3NjUyMjUwODJ9.2K1f_am7vbdDnOa7__7jxxpkHmL22ETt9raEWZHmnis
+
+### Get tasks with pagination
+GET http://localhost:8080/tasks?page=3&limit=2
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJyYWtlc2gua3VtYXJAZ21haWwuY29tIiwiaWF0IjoxNzY1MTM4NjgyLCJleHAiOjE3NjUyMjUwODJ9.2K1f_am7vbdDnOa7__7jxxpkHmL22ETt9raEWZHmnis
+
+### Update a task
+PUT http://localhost:8080/tasks/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJyYWtlc2gua3VtYXJAZ21haWwuY29tIiwiaWF0IjoxNzY1MTM4NjgyLCJleHAiOjE3NjUyMjUwODJ9.2K1f_am7vbdDnOa7__7jxxpkHmL22ETt9raEWZHmnis
+Content-Type: application/json
+
+{
+    "title": "Updated Task Title",
+    "description": "Updated description for the task."
+}
+
+### Get a specific task
+GET http://localhost:8080/tasks/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJyYWtlc2gua3VtYXJAZ21haWwuY29tIiwiaWF0IjoxNzY1MTM4NjgyLCJleHAiOjE3NjUyMjUwODJ9.2K1f_am7vbdDnOa7__7jxxpkHmL22ETt9raEWZHmnis
